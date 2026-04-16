@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+{% block title %}My Dashboard — VirtuArts{% endblock %}
+{% block body %}
+<div class="dashboard-page">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Welcome, {{ app.user.firstName }}! 🎨</h1>
+            <p>Your creative hub — explore modules, earn points, and level up</p>
+        </div>
+
+        {# ── GAMIFICATION BAR ── #}
+        <div class="gamification-bar">
+            <div class="gam-item">
+                <span class="gam-label">Level</span>
+                <span class="gam-value">{{ app.user.level }}</span>
+            </div>
+            <div class="gam-item">
+                <span class="gam-label">XP</span>
+                <span class="gam-value">{{ app.user.xp }}</span>
+            </div>
+            <div class="gam-item">
+                <span class="gam-label">Points</span>
+                <span class="gam-value">{{ app.user.points }}</span>
+            </div>
+        </div>
+
+        {# ── MODULE CARDS ── #}
+        <div class="section-header">
+            <h2>Creative Modules</h2>
+        </div>
+
+        {% set moduleRoutes = {
+            'Music Production': 'app_music_studio'
+        } %}
+
+        <div class="module-grid">
+            {% for module in modules %}
+            {% set route = moduleRoutes[module.name] ?? null %}
+            <a href="{{ route ? path(route) : '#' }}" class="module-card module-card-link">
+                <div class="module-emoji">{{ module.emoji }}</div>
+                <h3 class="module-name">{{ module.name }}</h3>
+                <p class="module-supervisor">Supervised by {{ module.supervisorName }}</p>
+                <span class="module-status status-{{ module.status|lower }}">{{ module.status }}</span>
+                <span class="module-open-label">Open →</span>
+            </a>
+            {% endfor %}
+        </div>
+
+        {# ── QUICK ACTIONS ── #}
+        <div class="section-header" style="margin-top:var(--space-2xl);">
+            <h2>Quick Actions</h2>
+        </div>
+        <div class="quick-actions-grid">
+            <a href="{{ path('app_music_studio') }}" class="quick-action-card">
+                <span class="qa-icon">🎸</span>
+                <span class="qa-label">Make Beats (Music Production)</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

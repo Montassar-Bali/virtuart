@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+{% block title %}Music Studio — VirtuArts{% endblock %}
+
+{% block body %}
+<section class="module-page">
+    <div class="module-topbar">
+        <a href="{{ path('app_user_dashboard') }}" class="btn btn-ghost">← Dashboard</a>
+        <h1 class="module-title">🎸 Beat Maker</h1>
+    </div>
+
+    <div class="beat-studio">
+        {# Controls #}
+        <div class="beat-controls">
+            <div class="beat-transport">
+                <button id="btnPlay" class="btn btn-primary">▶ Play</button>
+                <button id="btnStop" class="btn btn-outline">⏹ Stop</button>
+                <button id="btnReset" class="btn btn-ghost">🔄 Reset</button>
+            </div>
+            <div class="beat-tempo">
+                <label>Tempo: <span id="bpmLabel">120 BPM</span></label>
+                <input type="range" id="bpmSlider" min="60" max="200" value="120" class="slider">
+            </div>
+            <div class="beat-presets">
+                <span style="font-size:0.85rem;color:var(--color-text-muted);margin-right:var(--space-sm);">Presets:</span>
+                <button data-preset="rock" class="btn btn-ghost btn-sm">🎸 Rock</button>
+                <button data-preset="hiphop" class="btn btn-ghost btn-sm">🎤 Hip-Hop</button>
+                <button data-preset="edm" class="btn btn-ghost btn-sm">🎧 EDM</button>
+            </div>
+        </div>
+
+        {# Step Sequencer Grid #}
+        <div class="beat-grid-wrap">
+            <div class="beat-step-numbers">
+                <div class="beat-label"></div>
+                {% for i in 1..16 %}
+                <div class="beat-step-num {{ i % 4 == 1 ? 'bar-start' : '' }}">{{ i }}</div>
+                {% endfor %}
+            </div>
+            <div id="beatGrid" class="beat-grid"></div>
+        </div>
+
+        <div class="beat-info">
+            <p>Click cells to toggle beats. Each row is a different drum sound. Use the volume sliders to mix levels.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ asset('js/beat-maker.js') }}"></script>
+{% endblock %}

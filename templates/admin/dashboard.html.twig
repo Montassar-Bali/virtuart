@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin Dashboard — VirtuArts{% endblock %}
+{% block body %}
+<div class="dashboard-page">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>🛡️ Admin Dashboard</h1>
+            <p>Manage users, modules, activities, and platform statistics</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-value">{{ totalUsers }}</div>
+                <div class="stat-card-label">Total Users</div>
+            </div>
+            {% for role, count in roleStats %}
+            <div class="stat-card">
+                <div class="stat-card-value">{{ count }}</div>
+                <div class="stat-card-label">{{ role }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="dashboard-placeholder">
+            <p>🔨 Full user management CRUD, module management, activity management, and statistics charts will be built in Batch 2.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

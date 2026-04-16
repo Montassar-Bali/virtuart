@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="VirtuArts — Virtual Youth Arts House. A creative hub for drawing, writing, music, and collaborative storytelling.">
+        <title>{% block title %}VirtuArts{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+        {% endblock %}
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        {# ── NAVBAR ── #}
+        <nav class="navbar" id="mainNavbar">
+            <div class="navbar-inner">
+                <a href="{{ path('app_home') }}" class="navbar-brand">
+                    <span class="brand-icon">🎨</span>
+                    <span class="brand-text">Virtu<strong>Arts</strong></span>
+                </a>
+
+                <div class="navbar-links">
+                    <a href="{{ path('app_home') }}" class="nav-link">Home</a>
+                    <a href="{{ path('app_about') }}" class="nav-link">About</a>
+                    <a href="{{ path('app_services') }}" class="nav-link">Services</a>
+                    <a href="{{ path('app_contact') }}" class="nav-link">Contact</a>
+                </div>
+
+                <div class="navbar-actions">
+                    {% if app.user %}
+                        <div class="user-badge">
+                            <span class="user-avatar">{{ app.user.firstName|slice(0,1)|upper }}</span>
+                            <span class="user-name">{{ app.user.firstName }}</span>
+                        </div>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-sm btn-ghost">Dashboard</a>
+                        {% elseif is_granted('ROLE_SUPERVISOR') %}
+                            <a href="{{ path('app_supervisor_dashboard') }}" class="btn btn-sm btn-ghost">Dashboard</a>
+                        {% else %}
+                            <a href="{{ path('app_user_dashboard') }}" class="btn btn-sm btn-ghost">Dashboard</a>
+                        {% endif %}
+                        <a href="{{ path('app_logout') }}" class="btn btn-sm btn-outline">Sign Out</a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="btn btn-sm btn-ghost">Sign In</a>
+                        <a href="{{ path('app_register') }}" class="btn btn-sm btn-primary">Join Now</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        {# ── FLASH MESSAGES ── #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="flash-message flash-{{ label }}" role="alert" style="position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;">
+                    <span>{{ message }}</span>
+                    <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        {# ── MAIN CONTENT ── #}
+        <main class="main-content">
+            {% block body %}{% endblock %}
+        </main>
+
+        {# ── FOOTER ── #}
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="brand-icon">🎨</span>
+                    <span>Virtu<strong>Arts</strong></span>
+                    <p class="footer-tagline">Virtual Youth Arts House</p>
+                </div>
+                <div class="footer-links">
+                    <a href="{{ path('app_about') }}">About</a>
+                    <a href="{{ path('app_services') }}">Services</a>
+                    <a href="{{ path('app_contact') }}">Contact</a>
+                </div>
+                <div class="footer-copy">
+                    &copy; {{ "now"|date("Y") }} VirtuArts. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        {# ── SCRIPTS ── #}
+        <script src="{{ asset('js/shader.js') }}"></script>
+        <script>
+            // Auto-dismiss flash messages
+            document.querySelectorAll('.flash-message').forEach(el => {
+                setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 5000);
+            });
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                document.getElementById('mainNavbar')?.classList.toggle('scrolled', window.scrollY > 20);
+            });
+        </script>
+        {% block page_scripts %}{% endblock %}
+    </body>
+</html>

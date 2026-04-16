@@ -1,0 +1,157 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}VirtuArts — Virtual Youth Arts House{% endblock %}
+
+{% block body %}
+{# ── SHADER HERO ── #}
+<section class="hero" id="heroSection">
+    <canvas data-shader class="shader-canvas"></canvas>
+    <div class="hero-overlay">
+        {# Trust Badge #}
+        <div class="hero-trust-badge animate-fade-in-down">
+            <span>✨</span>
+            <span>🏛️ Virtual Youth Arts House</span>
+        </div>
+
+        <div class="hero-content">
+            {# Animated Headline #}
+            <h1 class="hero-title">
+                <span class="hero-title-line animate-fade-in-up delay-200">
+                    <span class="gradient-text">Create. Collaborate.</span>
+                </span>
+                <span class="hero-title-line animate-fade-in-up delay-400">
+                    <span class="gradient-text-alt">Inspire.</span>
+                </span>
+            </h1>
+
+            {# Subtitle #}
+            <p class="hero-subtitle animate-fade-in-up delay-500">
+                A creative digital hub where young artists draw, write, compose,
+                and build together. Explore workshops, collaborative stories,
+                and a vibrant artist community.
+            </p>
+
+            {# CTA Buttons #}
+            <div class="hero-actions animate-fade-in-up delay-600">
+                {% if app.user %}
+                    <a href="{{ path('app_user_dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+                {% else %}
+                    <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg">Join the Community</a>
+                    <a href="{{ path('app_login') }}" class="btn btn-outline btn-lg">Sign In</a>
+                {% endif %}
+            </div>
+
+            {# Category badges #}
+            <div class="hero-stats animate-fade-in-up delay-800">
+                <div class="stat-item">
+                    <span class="stat-icon">🎸</span>
+                    <span class="stat-label">Music Production</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ── CONTAINER SCROLL ANIMATION — Platform Preview ── #}
+<section class="scroll-container" data-scroll-container>
+    <div class="scroll-perspective">
+        <div class="scroll-header" data-scroll-header>
+            <h2>
+                Unleash your creativity with
+                <span>VirtuArts Platform</span>
+            </h2>
+            <p>Draw, write, compose, and collaborate in one powerful creative suite</p>
+        </div>
+        <div class="scroll-card" data-scroll-card>
+            <div class="scroll-card-inner">
+                {# Dashboard mockup inside the card #}
+                <div class="scroll-preview">
+                    <div class="scroll-preview-sidebar">
+                        <div class="preview-brand">
+                            <span>🎨</span> VirtuArts
+                        </div>
+                        <div class="preview-nav-item active">🏠 Dashboard</div>
+                        <div class="preview-nav-item">🎸 Music Studio</div>
+                        <div class="preview-nav-item">🏆 Leaderboard</div>
+                    </div>
+                    <div class="scroll-preview-main">
+                        <div class="preview-topbar">
+                            <h3>Welcome back, Artist! 🎨</h3>
+                            <span style="color:var(--color-primary-light);font-weight:600;font-size:0.85rem;">Level 5 • 1,240 XP</span>
+                        </div>
+                        <div class="preview-cards">
+                            <div class="preview-mini-card">
+                                <span class="pmc-icon">🎸</span>
+                                <span class="pmc-title">Tracks</span>
+                                <span class="pmc-value">12</span>
+                            </div>
+                            <div class="preview-mini-card">
+                                <span class="pmc-icon">⭐</span>
+                                <span class="pmc-title">Points</span>
+                                <span class="pmc-value">580</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ── DAILY PLANNING SECTION ── #}
+<section class="section" id="dailyPlanning">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">📅 Weekly Workshop Schedule</h2>
+            <p class="section-subtitle">Discover our daily creative workshops and activities</p>
+        </div>
+        <div class="day-grid">
+            {% for day in weekDays %}
+            <div class="day-card">
+                <div class="day-card-header">
+                    <h3 class="day-name">{{ day|upper }}</h3>
+                </div>
+                <div class="day-card-body">
+                    {% if activitiesByDay[day] is empty %}
+                        <p class="no-activities">No workshops scheduled</p>
+                    {% else %}
+                        {% for activity in activitiesByDay[day] %}
+                        <div class="activity-item">
+                            <span class="activity-name">{{ activity.name }}</span>
+                            <span class="activity-meta">🕒 {{ activity.time }} — with {{ activity.supervisor }}</span>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# ── FEATURE HIGHLIGHTS ── #}
+<section class="section section-alt" id="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">✨ What You Can Do</h2>
+            <p class="section-subtitle">Explore our creative modules</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎸</div>
+                <h3>Music Studio</h3>
+                <p>Create beats, compose melodies, and share your tracks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Gamification</h3>
+                <p>Earn points, level up, and climb the leaderboard. Your creativity is rewarded!</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ asset('js/scroll-animation.js') }}"></script>
+{% endblock %}
